@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>same product. different cult. — existential crush</title>
+  <!-- Google Fonts: IBM Plex Mono for small interface labels + brand identity typefaces -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;700;800;900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* =====================================================================
+       INDEPENDENT EDITORIAL PUBLICATION & EXPERIMENTAL STUDIO CSS
+       Pure CSS layout, deliberate whitespace, oversized display type,
+       IBM Plex Mono reserved for small interface labels, and full
+       per-brand color & contrast control.
+       ===================================================================== */
+    :root {
+      --paper: #f5f3ed;
+      --paper-alt: #ece8de;
+      --ink: #141413;
+      --ink-soft: #57554f;
+      --rule: rgba(20, 20, 19, 0.16);
+
+      /* Active brand tokens updated dynamically per identity */
+      --brand-bg: #c32930;
+      --brand-surface: #eae5d9;
+      --brand-fg: #171717;
+      --brand-accent: #c32930;
+      --brand-bar-bg: #c32930;
+      --brand-bar-fg: #f5f5ef;
+      --brand-display: "Barlow Condensed", sans-serif;
+      --brand-body: "IBM Plex Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", "Inter", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    .mono-label {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      line-height: 1.35;
+      letter-spacing: 0.09em;
+      text-transform: lowercase;
+    }
+
+    .brand-display {
+      font-family: var(--brand-display);
+    }
+
+    .brand-body {
+      font-family: var(--brand-body);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    button, a, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    /* =====================================================================
+       TOP MASTHEAD & CATEGORY SELECTION
+       ===================================================================== */
+    .masthead {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 2.25rem 1.5rem 2.75rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    @media (min-width: 768px) {
+      .masthead {
+        padding: 3rem 3rem 3.5rem;
+      }
+    }
+
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      color: var(--ink-soft);
+    }
+
+    .masthead-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .text-action {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      color: inherit;
+    }
+
+    .text-action:hover {
+      opacity: 0.7;
+    }
+
+    .hero-title {
+      margin: 0 0 2.5rem;
+      font-family: "Inter", "IBM Plex Sans", sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.6rem, 7.5vw, 6.25rem);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+
+    .category-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 640px) {
+      .category-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .category-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .category-choice {
+      background: transparent;
+      border: 1px solid var(--ink);
+      padding: 0.7rem 1.4rem;
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .category-choice:hover {
+      background-color: var(--paper-alt);
+    }
+
+    .category-choice[aria-pressed="true"] {
+      background-color: var(--ink);
+      color: var(--paper);
+    }
+
+    /* =====================================================================
+       MAIN EDITORIAL STAGE
+       ===================================================================== */
+    .main-shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 1.5rem 5rem;
+    }
+
+    @media (min-width: 768px) {
+      .main-shell {
+        padding: 0 3rem 6.5rem;
+      }
+    }
+
+    /* Brand switcher: intentionally minimal — wordmark & index only,
+       never revealing cultural desire, positioning, or contradiction */
+    .brand-switcher-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding: 2rem 0;
+    }
+
+    .brand-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .brand-pill {
+      background: transparent;
+      border: 1px solid var(--rule);
+      padding: 0.6rem 1.2rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .brand-pill:hover {
+      border-color: var(--ink);
+    }
+
+    .brand-pill[aria-selected="true"] {
+      background-color: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .brand-pill-name {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    /* Individual Brand World Canvas */
+    .brand-world {
+      background-color: var(--brand-surface);
+      color: var(--brand-fg);
+      padding: 2.25rem 1.5rem 3.25rem;
+      transition: background-color 240ms ease, color 240ms ease;
+    }
+
+    @media (min-width: 768px) {
+      .brand-world {
+        padding: 3.5rem 3.5rem 4.25rem;
+      }
+    }
+
+    .brand-world-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 3rem;
+      background-color: var(--brand-bar-bg);
+      color: var(--brand-bar-fg);
+    }
+
+    .brand-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: start;
+      margin-bottom: 4rem;
+    }
+
+    @media (min-width: 960px) {
+      .brand-hero-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 4rem;
+        align-items: center;
+      }
+    }
+
+    .brand-slogan {
+      margin: 0.75rem 0 1.25rem;
+      font-weight: 800;
+      font-size: clamp(2.8rem, 6.8vw, 5.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--brand-fg);
+    }
+
+    .brand-supporting {
+      margin: 0 0 1rem;
+      font-size: 1.125rem;
+      line-height: 1.5;
+      max-width: 34rem;
+      color: var(--brand-fg);
+    }
+
+    .brand-manifesto {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      max-width: 34rem;
+      opacity: 0.85;
+      color: var(--brand-fg);
+    }
+
+    /* Visuals & Dedicated Slot Architecture */
+    .visuals-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    .visual-figure {
+      margin: 0;
+    }
+
+    .visual-canvas {
+      background-color: var(--brand-bg);
+      color: var(--brand-bar-fg);
+      min-height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .visual-canvas img {
+      width: 100%;
+      height: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .visual-canvas.has-photo { padding: 0; min-height: 0; background: transparent; }
+    .visual-canvas.has-photo img { width: 100%; height: auto; max-height: none; object-fit: contain; }
+    .visual-canvas svg { max-width: 100%; height: auto; }
+    .brand-world button:focus-visible, .brand-world input:focus-visible { outline-color: var(--brand-fg); }
+    .satire-contradiction { background: var(--brand-bar-bg); color: var(--brand-bar-fg); }
+    .editorial-btn:disabled { opacity: 0.75; cursor: default; }
+    .intro-copy { max-width: 42rem; margin: -0.5rem 0 2rem; font-size: 1.1rem; }
+    .visual-caption {
+      margin-top: 0.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      opacity: 0.8;
+    }
+
+    .secondary-visuals-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .secondary-visuals-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .secondary-visuals-row .visual-canvas {
+      min-height: 210px;
+      padding: 1.25rem;
+    }
+
+    /* =====================================================================
+       VALUATION PROMPT ("what would you pay for this?") & PRICE REVEAL
+       ===================================================================== */
+    .valuation-band {
+      border-top: 1px solid currentColor;
+      padding-top: 3rem;
+      margin-bottom: 3rem;
+      max-width: 44rem;
+    }
+
+    .valuation-question {
+      margin: 0 0 1.5rem;
+      font-size: clamp(1.65rem, 3.6vw, 2.5rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+
+    .bid-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .bid-readout-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .bid-amount {
+      font-family: var(--brand-body);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    input[type="range"].editorial-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: currentColor;
+      cursor: pointer;
+    }
+
+    input[type="range"].editorial-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 26px;
+      background: var(--brand-fg);
+      border: 2px solid var(--brand-surface);
+      cursor: pointer;
+    }
+
+    input[type="range"].editorial-slider::-moz-range-thumb {
+      width: 18px;
+      height: 26px;
+      background: var(--brand-fg);
+      border: 2px solid var(--brand-surface);
+      border-radius: 0;
+      cursor: pointer;
+    }
+
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      opacity: 0.72;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .editorial-btn {
+      background-color: var(--brand-fg);
+      color: var(--brand-surface);
+      border: 1px solid var(--brand-fg);
+      padding: 0.9rem 1.5rem;
+      cursor: pointer;
+      transition: opacity 150ms ease, background-color 150ms ease, color 150ms ease;
+    }
+
+    .editorial-btn:hover {
+      opacity: 0.86;
+    }
+
+    .editorial-btn-ghost {
+      background-color: transparent;
+      color: var(--brand-fg);
+      border: 1px solid currentColor;
+      padding: 0.9rem 1.4rem;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .editorial-btn-ghost:hover {
+      background-color: var(--brand-fg);
+      color: var(--brand-surface);
+    }
+
+    .reveal-ledger {
+      margin-top: 2rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid currentColor;
+    }
+
+    .reveal-metrics {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .reveal-metrics {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .metric-value {
+      font-family: var(--brand-body);
+      font-size: 1.65rem;
+      font-weight: 600;
+      margin-top: 0.25rem;
+    }
+
+    .commentary-line {
+      margin: 0.75rem 0 0.85rem;
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    /* =====================================================================
+       "SHOW ME THE BULLSHIT" SATIRE LAYER
+       ===================================================================== */
+    .satire-band {
+      border-top: 1px solid currentColor;
+      padding-top: 2.5rem;
+      max-width: 52rem;
+    }
+
+    .satire-essay {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .satire-block h3 {
+      margin: 0 0 0.45rem;
+    }
+
+    .satire-block p {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.6;
+    }
+
+    .satire-contradiction {
+      padding: 1.35rem 1.5rem;
+      background-color: var(--brand-bar-bg);
+      color: var(--brand-bar-fg);
+    }
+
+    /* =====================================================================
+       COMPARISON SECTION (PRICES HIDDEN UNTIL REVEALED)
+       ===================================================================== */
+    .comparison-section {
+      padding-top: 4.5rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .comparison-header {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .comparison-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .section-heading {
+      margin: 0.35rem 0 0;
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.02;
+    }
+
+    .scope-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .comparison-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 900px) {
+      .comparison-list.three-col {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .comparison-list.nine-col {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .compare-entry {
+      border-top: 2px solid var(--ink);
+      padding-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .compare-title {
+      margin: 0.25rem 0 0.5rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .compare-slogan {
+      margin: 0 0 1rem;
+      font-size: 1.05rem;
+    }
+
+    .compare-rows {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .compare-rows li {
+      padding: 0.55rem 0;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      font-size: 0.92rem;
+    }
+
+    .compare-rows li span:first-child {
+      color: var(--ink-soft);
+    }
+
+    /* =====================================================================
+       COLOPHON & CREDITS
+       ===================================================================== */
+    .colophon {
+      margin-top: 5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      color: var(--ink-soft);
+    }
+
+    @media (min-width: 768px) {
+      .colophon {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    .colophon p {
+      margin: 0 0 0.85rem;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      max-width: 46rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- =====================================================================
+       1. INTRODUCTION & CATEGORY CHOICE ("lighter", "salt", "water")
+       ===================================================================== -->
+  <header class="masthead">
+    <div class="masthead-top">
+      <span class="mono-label">existential crush · fictional branding study</span>
+      <div class="masthead-links">
+        <a href="#comparison" class="mono-label text-action">comparison</a>
+        <a href="#colophon" class="mono-label text-action">disclosure</a>
+        <button id="restart-btn" type="button" class="mono-label text-action">
+          restart
+        </button>
+      </div>
+    </div>
+
+    <h1 class="hero-title">same product. different cult.</h1>
+    <p class="intro-copy">three everyday products. nine fictional brands. what changes when the story changes?</p>
+
+    <div class="category-bar">
+      <span class="mono-label" style="color: var(--ink-soft);">choose a product category</span>
+      <div id="category-choices" class="category-choices" role="group" aria-label="Choose a product category">
+        <!-- Rendered via JS: lighter, salt, water -->
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2–7. SINGLE-BRAND STAGE, VALUATION ("what would you pay for this?"),
+            PRICE REVEAL & "SHOW ME THE BULLSHIT"
+       ===================================================================== -->
+  <main class="main-shell">
+    <div class="brand-switcher-row">
+      <div id="brand-pills" class="brand-pills" role="tablist" aria-label="Brands in selected category">
+        <!-- Rendered via JS -->
+      </div>
+      <span id="brand-counter" class="mono-label" style="color: var(--ink-soft);"></span>
+    </div>
+
+    <section id="brand-world" class="brand-world" aria-live="polite">
+      <div class="brand-world-header">
+        <span id="stage-code-wordmark" class="mono-label"></span>
+        <span id="stage-category-label" class="mono-label"></span>
+      </div>
+
+      <div class="brand-hero-grid">
+        <div>
+          <p id="stage-manifesto" class="brand-manifesto"></p>
+          <h2 id="stage-slogan" class="brand-display brand-slogan"></h2>
+          <p id="stage-supporting" class="brand-supporting"></p>
+        </div>
+
+        <div class="visuals-stack">
+          <figure class="visual-figure">
+            <div id="primary-visual-slot" class="visual-canvas">
+              <!-- Product illustration or photo slot -->
+            </div>
+            <figcaption class="visual-caption mono-label">
+              <span id="primary-visual-caption"></span>
+              <span id="primary-visual-ref"></span>
+            </figcaption>
+          </figure>
+
+          <!-- Dedicated slots for borrowed. product photography, packaging & campaign images,
+               and comparable secondary visuals across identities -->
+          <div id="secondary-visuals-row" class="secondary-visuals-row">
+            <figure class="visual-figure">
+              <div id="packaging-visual-slot" class="visual-canvas"></div>
+              <figcaption class="visual-caption mono-label">
+                <span id="packaging-visual-caption"></span>
+              </figcaption>
+            </figure>
+            <figure class="visual-figure">
+              <div id="campaign-visual-slot" class="visual-canvas"></div>
+              <figcaption class="visual-caption mono-label">
+                <span id="campaign-visual-caption"></span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4–6: VALUATION QUESTION & PRICE REVEAL -->
+      <div class="valuation-band">
+        <p class="valuation-question">what would you pay for this?</p>
+
+        <div class="bid-controls">
+          <div class="bid-readout-row">
+            <label for="wtp-slider" class="mono-label">your answer (€0.00 – €25.00)</label>
+            <span id="wtp-live-readout" class="bid-amount tabular">€0.00</span>
+          </div>
+
+          <input
+            id="wtp-slider"
+            class="editorial-slider"
+            type="range"
+            min="0"
+            max="25"
+            step="0.5"
+            value="0"
+          />
+
+          <div class="slider-scale mono-label tabular">
+            <span>€0</span>
+            <span>€5</span>
+            <span>€10</span>
+            <span>€15</span>
+            <span>€20</span>
+            <span>€25</span>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="submit-reveal-btn" type="button" class="editorial-btn mono-label">
+            lock answer &amp; reveal fictional price
+          </button>
+        </div>
+
+        <div id="reveal-panel" class="reveal-ledger hidden">
+          <div class="reveal-metrics tabular">
+            <div>
+              <span class="mono-label">original bid</span>
+              <div id="submitted-bid-value" class="metric-value"></div>
+            </div>
+            <div>
+              <span class="mono-label">fictional price</span>
+              <div id="fictional-price-value" class="metric-value"></div>
+            </div>
+            <div>
+              <span class="mono-label">difference</span>
+              <div id="price-difference-value" class="metric-value"></div>
+            </div>
+          </div>
+
+          <p id="unit-price-line" class="mono-label" style="opacity: 0.85;"></p>
+          <p id="dry-commentary" class="commentary-line"></p>
+          <p class="mono-label" style="opacity: 0.72;">
+            fictional concept price only · not a real offer, research finding, or identical-cost claim.
+          </p>
+        </div>
+      </div>
+
+      <!-- STEP 7: "SHOW ME THE BULLSHIT" -->
+      <div class="satire-band">
+        <button
+          id="bullshit-btn"
+          type="button"
+          aria-expanded="false"
+          class="editorial-btn-ghost mono-label"
+        >
+          show me the bullshit
+        </button>
+
+        <div id="bullshit-panel" class="satire-essay hidden">
+          <div class="satire-block">
+            <h3 class="mono-label">cultural desire</h3>
+            <p id="bs-desire"></p>
+          </div>
+          <div class="satire-block">
+            <h3 class="mono-label">positioning strategy</h3>
+            <p id="bs-strategy"></p>
+          </div>
+          <div class="satire-block satire-contradiction">
+            <h3 class="mono-label">contradiction</h3>
+            <p id="bs-contradiction"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. COMPARISON AFTER EXPLORATION (UNREVEALED PRICES REMAIN HIDDEN)
+         ===================================================================== -->
+    <section id="comparison" class="comparison-section">
+      <div class="comparison-header">
+        <div>
+          <span class="mono-label" style="color: var(--ink-soft);">comparison</span>
+          <h2 id="comparison-heading" class="section-heading"></h2>
+        </div>
+        <div class="scope-switch">
+          <button id="scope-category-btn" type="button" class="mono-label text-action">
+            this category (3)
+          </button>
+          <button id="scope-all-btn" type="button" class="mono-label text-action">
+            all brands (9)
+          </button>
+        </div>
+      </div>
+
+      <div id="comparison-list" class="comparison-list three-col">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         DISCLOSURE & CREDITS
+         ===================================================================== -->
+    <footer id="colophon" class="colophon">
+      <div>
+        <p>
+          <strong>same product. different cult.</strong> by <strong>existential crush</strong>.
+        </p>
+        <p class="mono-label" style="color: var(--ink-soft);">
+          all nine brands, slogans, packaging notes, and retail prices are fictional concepts from an independent branding study. prices are conceptual tags, not empirical market data, and do not assume equal manufacturing or packaging costs. borrowed. uses AI-assisted mockups; other identities use provisional vector illustrations.
+        </p>
+      </div>
+      <div>
+        <p class="mono-label" style="color: var(--ink-soft);">credit: by tuana</p>
+        <p class="mono-label" style="color: var(--ink-soft);">static html / css / js · local session only</p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    /* =====================================================================
+       MEDIA ASSET SLOTS (GITHUB PAGES COMPATIBLE RELATIVE PATHS + SVG FALLBACK)
+       Dedicated slots prepared for borrowed. photography, packaging & campaign,
+       plus fallback SVG illustrations for temporary MVP rendering.
+       ===================================================================== */
+    const MEDIA_SLOTS = {
+      borrowed: {
+        productPhoto: "./assets/borrowed/product.jpg",
+        packagingPhoto: "./assets/borrowed/packaging.jpg",
+        campaignPhoto: "./assets/borrowed/campaign.jpg",
+        productSvg: "svgLighterBorrowed",
+        packagingSvg: "svgSleeveBorrowed",
+        campaignSvg: "svgFlashBorrowed",
+        productCaption: "two variants · one borrowed object",
+        productRef: "clipper classic solid reference",
+        packagingCaption: "temporary ownership record",
+        campaignCaption: "the exchange"
+      },
+      spare: {
+        productPhoto: null,
+        packagingPhoto: null,
+        campaignPhoto: null,
+        productSvg: "svgLighterSpare",
+        packagingSvg: "svgBlisterSpare",
+        campaignSvg: "svgSpecSpare",
+        productCaption: "transparent cylinder",
+        productRef: "clipper classic crystal reference",
+        packagingCaption: "technical blister card",
+        campaignCaption: "utility spec sheet"
+      },
+      keep: {
+        productPhoto: null,
+        packagingPhoto: null,
+        campaignPhoto: null,
+        productSvg: "svgLighterKeep",
+        packagingSvg: "svgArchiveKeep",
+        campaignSvg: "svgWearKeep",
+        productCaption: "worn metal body",
+        productRef: "clipper metal silver reference",
+        packagingCaption: "archive card (kept since: _____)",
+        campaignCaption: "personal keepsake framing"
+      },
+      salty: {
+        productPhoto: null,
+        packagingPhoto: null,
+        campaignPhoto: null,
+        productSvg: "svgSaltSalty",
+        packagingSvg: "svgGrievanceSalty",
+        campaignSvg: "svgNotesSalty",
+        productCaption: "150 g pour-box",
+        productRef: "fine-grain table salt",
+        packagingCaption: "grievance log back",
+        campaignCaption: "unresolved matters"
+      },
+      nacl: {
+        productPhoto: null,
+        packagingPhoto: null,
+        campaignPhoto: null,
+        productSvg: "svgSaltNacl",
+        packagingSvg: "svgReportNacl",
+        campaignSvg: "svgDiagramNacl",
+        productCaption: "150 g glass jar",
+        productRef: "fine-grain table salt",
+        packagingCaption: "technical label",
+        campaignCaption: "department of unnecessary precision"
+      },
+      guest: {
+        productPhoto: null,
+        packagingPhoto: null,
+        campaignPhoto: null,
+        productSvg: "svgSaltGuest",
+        packagingSvg: "svgInviteGuest",
+        campaignSvg: "svgTableGuest",
+        productCaption: "150 g wide-mouth jar",
+        productRef: "fine-grain table salt",
+        packagingCaption: "invitation wrap & lid",
+        campaignCaption: "a private dinner"
+      },
+      "0341": {
+        productPhoto: null,
+        packagingPhoto: null,
+        campaignPhoto: null,
+        productSvg: "svgWater0341",
+        packagingSvg: "svgStamp0341",
+        campaignSvg: "svgNight0341",
+        productCaption: "330 ml aluminum can",
+        productRef: "plain still drinking water",
+        packagingCaption: "timestamp can graphics",
+        campaignCaption: "technically morning"
+      },
+      nothing: {
+        productPhoto: null,
+        packagingPhoto: null,
+        campaignPhoto: null,
+        productSvg: "svgWaterNothing",
+        packagingSvg: "svgLabelNothing",
+        campaignSvg: "svgSpaceNothing",
+        productCaption: "500 ml clear glass bottle",
+        productRef: "plain still drinking water",
+        packagingCaption: "restrained lowercase label",
+        campaignCaption: "an exercise in absence"
+      },
+      tap: {
+        productPhoto: null,
+        packagingPhoto: null,
+        campaignPhoto: null,
+        productSvg: "svgWaterTap",
+        packagingSvg: "svgNoticeTap",
+        campaignSvg: "svgWavesTap",
+        productCaption: "500 ml pet bottle",
+        productRef: "plain still drinking water",
+        packagingCaption: "public information label",
+        campaignCaption: "department of basic necessities"
+      }
+    };
+
+    /* =====================================================================
+       NINE FICTIONAL BRAND IDENTITIES ACROSS LIGHTER, SALT & WATER
+       ===================================================================== */
+    const CATEGORIES = [
+      {
+        id: "lighter",
+        label: "lighter",
+        commonNote: "pocket flame ignition · 3 fictional identities",
+        brands: [
+          {
+            id: "borrowed",
+            code: "001",
+            wordmark: "borrowed.",
+            heroSlogan: "Not yours for long.",
+            supporting: "Ownership is temporary. / A very small excuse to meet someone.",
+            manifesto: "Some things are better when they don't belong to you.",
+            fictionalPriceEur: 5.0,
+            volumeMl: null,
+            packaging: "blister card · temporary ownership record",
+            distribution: "independent culture shops",
+            palette: {
+              bg: "#C32930",
+              surface: "#EAE5D9",
+              fg: "#171717",
+              accent: "#C32930",
+              barBg: "#C32930",
+              barFg: "#F5F5EF",
+              display: '"Barlow Condensed", sans-serif',
+              body: '"IBM Plex Mono", monospace'
+            },
+            commentary: {
+              under: "you kept your euros; odds are it will wander off anyway.",
+              exact: "matched the fictional €5.00 tag without flinching.",
+              over: "you paid extra for a lighter already auditioning for someone else's pocket."
+            },
+            bullshit: {
+              desire: "Temporary possession, social circulation, and a low-stakes reason to start a conversation.",
+              strategy: "Treats losing or passing along a lighter as an intentional social ritual rather than an accident.",
+              contradiction: "Selling non-ownership at retail: paying to acquire an object whose whole story is leaving you."
+            }
+          },
+          {
+            id: "spare",
+            code: "002",
+            wordmark: "spare.",
+            heroSlogan: "No lifestyle included.",
+            supporting: "Not a design statement.",
+            manifesto: "Fire, on demand. No mythology attached.",
+            fictionalPriceEur: 1.5,
+            volumeMl: null,
+            packaging: "technical label card / blister",
+            distribution: "kiosks / utility retail",
+            palette: {
+              bg: "#D9E3E1",
+              surface: "#F5F5EF",
+              fg: "#171717",
+              accent: "#2A3D3A",
+              barBg: "#171717",
+              barFg: "#F5F5EF",
+              display: '"IBM Plex Sans", sans-serif',
+              body: '"IBM Plex Mono", monospace'
+            },
+            commentary: {
+              under: "even a kiosk might argue with that, or agree.",
+              exact: "landed right on the €1.50 utility mark.",
+              over: "you tipped for 'no lifestyle included'—which is a kind of lifestyle."
+            },
+            bullshit: {
+              desire: "Resistance to branding hype and the appeal of stripped-back utility.",
+              strategy: "Adopts technical spec sheets, exposed parts, and dry disclaimers to look like pure function.",
+              contradiction: "Branding the rejection of branding: announcing 'no lifestyle included' is still a curated identity."
+            }
+          },
+          {
+            id: "keep",
+            code: "003",
+            wordmark: "keep.",
+            heroSlogan: "Some things are not replaceable.",
+            supporting: "Worth approximately nothing. To everyone else.",
+            manifesto: "The object is ordinary. Your reasons are not.",
+            fictionalPriceEur: 12.0,
+            volumeMl: null,
+            packaging: "box & personal archive card (kept since: _____)",
+            distribution: "gift / design stores",
+            palette: {
+              bg: "#66333B",
+              surface: "#F1EBDD",
+              fg: "#171717",
+              accent: "#66333B",
+              barBg: "#66333B",
+              barFg: "#F1EBDD",
+              display: '"Libre Baskerville", serif',
+              body: '"IBM Plex Mono", monospace'
+            },
+            commentary: {
+              under: "history hasn't happened yet, so your restraint makes sense.",
+              exact: "spot on for a pre-packaged keepsake.",
+              over: "twelve euros for sentimental attachment that hasn't occurred yet."
+            },
+            bullshit: {
+              desire: "Personal attachment, memory, and quiet emotional continuity.",
+              strategy: "Frames an ordinary lighter with a 'kept since' card and serif typography to suggest future nostalgia.",
+              contradiction: "Selling the promise of emotional attachment before any shared history exists."
+            }
+          }
+        ]
+      },
+      {
+        id: "salt",
+        label: "salt",
+        commonNote: "150 g fine-grain table salt reference · 3 fictional identities",
+        brands: [
+          {
+            id: "salty",
+            code: "004",
+            wordmark: "salty.",
+            heroSlogan: "For personal reasons.",
+            supporting: "Add to taste. Or resentment.",
+            manifesto: "Table salt for people with a long memory.",
+            fictionalPriceEur: 3.5,
+            volumeMl: null,
+            packaging: "rectangular pour-box with grievance log",
+            distribution: "independent groceries / design shops",
+            palette: {
+              bg: "#A62732",
+              surface: "#F5EBDD",
+              fg: "#171717",
+              accent: "#A62732",
+              barBg: "#A62732",
+              barFg: "#F5EBDD",
+              display: '"Barlow", sans-serif',
+              body: '"IBM Plex Mono", monospace'
+            },
+            commentary: {
+              under: "you're letting small slights season themselves for free.",
+              exact: "exact match for the fictional €3.50 pour-box.",
+              over: "expensive seasoning for a grudge you swore you were over."
+            },
+            bullshit: {
+              desire: "Dry humor, shared pettiness, and permission to frame everyday annoyance as wit.",
+              strategy: "Pairs bold display type and a 'grievance log' with table salt to turn mild bitterness into an inside joke.",
+              contradiction: "Turning resentment into a purchasable consumer identity."
+            }
+          },
+          {
+            id: "nacl",
+            code: "005",
+            wordmark: "NaCl.",
+            heroSlogan: "The science of the obvious.",
+            supporting: "Extensively researched. Still salt.",
+            manifesto: "Extensively researched. Still salt.",
+            fictionalPriceEur: 5.0,
+            volumeMl: null,
+            packaging: "clear glass jar, technical label & schematic diagrams",
+            distribution: "specialty groceries",
+            palette: {
+              bg: "#2443A7",
+              surface: "#F0F1EB",
+              fg: "#171717",
+              accent: "#2443A7",
+              barBg: "#2443A7",
+              barFg: "#F0F1EB",
+              display: '"IBM Plex Sans", sans-serif',
+              body: '"IBM Plex Mono", monospace'
+            },
+            commentary: {
+              under: "the schematic diagram didn't sway your wallet.",
+              exact: "matched the fictional €5.00 specialty jar.",
+              over: "five euros for rigorous documentation of something you already knew."
+            },
+            bullshit: {
+              desire: "Intellectual control and the comfort of precision applied to the mundane.",
+              strategy: "Uses chemical notation, diagrams, and formal substance-report fields to over-explain table salt.",
+              contradiction: "Perceived authority manufactured through unnecessary scientific framing."
+            }
+          },
+          {
+            id: "guest",
+            code: "006",
+            wordmark: "guest.",
+            heroSlogan: "For people who host.",
+            supporting: "In case anyone asks where you got it.",
+            manifesto: "A Private Dinner · table plans, menus, invitation cards.",
+            fictionalPriceEur: 18.0,
+            volumeMl: null,
+            packaging: "wide-mouth glass jar, metal lid & invitation wrap",
+            distribution: "concept stores / tableware shops",
+            palette: {
+              bg: "#702B38",
+              surface: "#E7DECA",
+              fg: "#171717",
+              accent: "#702B38",
+              barBg: "#702B38",
+              barFg: "#E7DECA",
+              display: '"Bodoni Moda", serif',
+              body: '"Inter", sans-serif'
+            },
+            commentary: {
+              under: "a pragmatic host keeps the salt in the cupboard.",
+              exact: "aligned with the €18.00 dinner-party staging.",
+              over: "high confidence that your guests will ask about the salt."
+            },
+            bullshit: {
+              desire: "Social approval and effortless host status at the table.",
+              strategy: "Surrounds a basic pantry staple with invitation cues and editorial serif styling aimed at observant guests.",
+              contradiction: "Packaging hospitality as a status performance rather than simple generosity."
+            }
+          }
+        ]
+      },
+      {
+        id: "water",
+        label: "water",
+        commonNote: "plain still drinking water · volumes & materials differ",
+        brands: [
+          {
+            id: "0341",
+            code: "007",
+            wordmark: "03:41",
+            heroSlogan: "Still water. Still out.",
+            supporting: "Tomorrow is a loose concept. / Technically morning.",
+            manifesto: "Technically Morning · alternate timestamps 02:17 / 05:08 while brand remains 03:41.",
+            fictionalPriceEur: 5.5,
+            volumeMl: 330,
+            packaging: "330 ml aluminum can · black & acid-green system",
+            distribution: "clubs / music events",
+            // High-contrast accessible tokens while preserving #151515 / #C8F73D / #A3A39D identity
+            palette: {
+              bg: "#151515",
+              surface: "#151515",
+              fg: "#F4F5EE",
+              accent: "#C8F73D",
+              barBg: "#C8F73D",
+              barFg: "#151515",
+              display: '"Barlow Condensed", sans-serif',
+              body: '"Space Mono", monospace'
+            },
+            commentary: {
+              under: "late-night clarity prevailed over the timestamp.",
+              exact: "matched the fictional €5.50 after-hours can.",
+              over: "4:00 am math made €5.50 for still water look reasonable."
+            },
+            bullshit: {
+              desire: "After-hours belonging and an elastic sense of time when staying out late.",
+              strategy: "Puts plain still water into a club-coded aluminum can with timestamp graphics.",
+              contradiction: "Turning a basic physiological need into a cultural membership token."
+            }
+          },
+          {
+            id: "nothing",
+            code: "008",
+            wordmark: "nothing.",
+            heroSlogan: "Less, at a considerable cost.",
+            supporting: "The luxury of having less.",
+            manifesto: "An Exercise in Absence.",
+            fictionalPriceEur: 9.0,
+            volumeMl: 500,
+            packaging: "500 ml clear glass bottle · restrained label & empty space",
+            distribution: "galleries / design stores",
+            palette: {
+              bg: "#34342F",
+              surface: "#E7E4DA",
+              fg: "#171717",
+              accent: "#34342F",
+              barBg: "#34342F",
+              barFg: "#E7E4DA",
+              display: '"Cormorant Garamond", serif',
+              body: '"IBM Plex Mono", monospace'
+            },
+            commentary: {
+              under: "you wanted less, and less of your money too.",
+              exact: "matched the fictional €9.00 gallery bottle.",
+              over: "nine euros for restraint that looks very quiet on a shelf."
+            },
+            bullshit: {
+              desire: "Minimalism as distinction and the quiet prestige of visual restraint.",
+              strategy: "Uses near-invisible branding, generous space, and glass to turn absence into an upscale cue.",
+              contradiction: "Conspicuous spending on inconspicuousness."
+            }
+          },
+          {
+            id: "tap",
+            code: "009",
+            wordmark: "tap.",
+            heroSlogan: "A basic necessity. With a logo.",
+            supporting: "Now with branding.",
+            manifesto: "Public Information · rear label asks whether drinking water is already available.",
+            fictionalPriceEur: 1.0,
+            volumeMl: 500,
+            packaging: "500 ml PET bottle · municipal wave & public-service type",
+            distribution: "kiosks / vending / markets",
+            palette: {
+              bg: "#245FAD",
+              surface: "#F1EBDD",
+              fg: "#171717",
+              accent: "#245FAD",
+              barBg: "#245FAD",
+              barFg: "#F1EBDD",
+              display: '"Inter", sans-serif',
+              body: '"IBM Plex Mono", monospace'
+            },
+            commentary: {
+              under: "a fair instinct if a fountain or tap is already within reach.",
+              exact: "matched the fictional €1.00 kiosk bottle.",
+              over: "you paid above a euro for an ironic civic reminder."
+            },
+            bullshit: {
+              desire: "Self-aware irony and civic awareness about everyday public basics.",
+              strategy: "Adopts public-information graphics and a rear question asking if water is already available nearby.",
+              contradiction: "Selling awareness of the unnecessary purchase through that very purchase."
+            }
+          }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       TEMPORARY SVG PLACEHOLDERS
+       ===================================================================== */
+    function renderSvg(key) {
+      switch (key) {
+        case "svgLighterBorrowed":
+          return `
+            <svg viewBox="0 0 220 260" width="180" height="215" role="img" aria-label="Red cylindrical lighter illustration">
+              <rect x="68" y="42" width="84" height="36" rx="4" fill="#B8B5AC" stroke="#171717" stroke-width="2.5"/>
+              <rect x="96" y="24" width="28" height="18" rx="2" fill="#8C8980" stroke="#171717" stroke-width="2.5"/>
+              <path d="M110 8 C119 15 119 22 110 24 C101 22 101 15 110 8 Z" fill="#EAE5D9" stroke="#171717" stroke-width="2"/>
+              <rect x="64" y="78" width="92" height="154" rx="14" fill="#C32930" stroke="#171717" stroke-width="2.5"/>
+              <rect x="74" y="106" width="72" height="68" fill="#EAE5D9" stroke="#171717" stroke-width="2"/>
+              <text x="110" y="136" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="22" fill="#171717">borrowed.</text>
+              <text x="110" y="160" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#171717">NOT YOURS FOR LONG</text>
+            </svg>
+          `;
+        case "svgSleeveBorrowed":
+          return `
+            <svg viewBox="0 0 220 180" width="190" height="155" role="img" aria-label="Sleeve diagram with owner line">
+              <rect x="20" y="22" width="180" height="136" fill="#EAE5D9" stroke="#171717" stroke-width="2"/>
+              <text x="34" y="54" font-family="IBM Plex Mono, monospace" font-size="9" fill="#171717">CURRENT OWNER:</text>
+              <line x1="34" y1="78" x2="186" y2="78" stroke="#171717" stroke-width="2"/>
+              <text x="34" y="114" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#171717">OWNERSHIP IS TEMPORARY.</text>
+            </svg>
+          `;
+        case "svgFlashBorrowed":
+          return `
+            <svg viewBox="0 0 220 180" width="190" height="155" role="img" aria-label="Direct flash framing placeholder">
+              <rect x="20" y="22" width="180" height="136" fill="#171717" stroke="#EAE5D9" stroke-width="2"/>
+              <circle cx="110" cy="82" r="24" fill="none" stroke="#EAE5D9" stroke-width="1.8"/>
+              <text x="110" y="128" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#EAE5D9">HAND TO HAND · 35MM</text>
+            </svg>
+          `;
+        case "svgLighterSpare":
+          return `
+            <svg viewBox="0 0 220 260" width="180" height="215" role="img" aria-label="Transparent lighter illustration">
+              <rect x="68" y="42" width="84" height="36" rx="3" fill="#D9E3E1" stroke="#171717" stroke-width="2.5"/>
+              <rect x="64" y="78" width="92" height="154" rx="12" fill="#F5F5EF" stroke="#171717" stroke-width="2.5"/>
+              <rect x="82" y="94" width="56" height="122" rx="5" fill="none" stroke="#171717" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <rect x="72" y="130" width="76" height="40" fill="#F5F5EF" stroke="#171717" stroke-width="2"/>
+              <text x="110" y="155" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="700" font-size="16" fill="#171717">spare.</text>
+            </svg>
+          `;
+        case "svgBlisterSpare":
+        case "svgSpecSpare":
+          return `
+            <svg viewBox="0 0 220 180" width="190" height="155" role="img" aria-label="Utility blister spec illustration">
+              <rect x="20" y="22" width="180" height="136" fill="#F5F5EF" stroke="#171717" stroke-width="2"/>
+              <text x="32" y="50" font-family="IBM Plex Mono, monospace" font-size="9" fill="#171717">NO LIFESTYLE INCLUDED</text>
+              <text x="32" y="72" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#171717">FIRE ON DEMAND</text>
+              <line x1="32" y1="96" x2="188" y2="96" stroke="#171717" stroke-width="1.5"/>
+              <text x="32" y="122" font-family="IBM Plex Mono, monospace" font-size="8" fill="#171717">SPEC / WARNING / BARCODE</text>
+            </svg>
+          `;
+        case "svgLighterKeep":
+          return `
+            <svg viewBox="0 0 220 260" width="180" height="215" role="img" aria-label="Worn silver lighter illustration">
+              <rect x="68" y="42" width="84" height="36" rx="4" fill="#BABBB2" stroke="#171717" stroke-width="2.5"/>
+              <rect x="64" y="78" width="92" height="154" rx="12" fill="#BABBB2" stroke="#171717" stroke-width="2.5"/>
+              <rect x="74" y="114" width="72" height="58" fill="#66333B" stroke="#171717" stroke-width="2"/>
+              <text x="110" y="149" text-anchor="middle" font-family="Libre Baskerville, serif" font-style="italic" font-size="18" fill="#F1EBDD">keep.</text>
+            </svg>
+          `;
+        case "svgArchiveKeep":
+        case "svgWearKeep":
+          return `
+            <svg viewBox="0 0 220 180" width="190" height="155" role="img" aria-label="Personal archive card illustration">
+              <rect x="20" y="22" width="180" height="136" fill="#F1EBDD" stroke="#171717" stroke-width="2"/>
+              <text x="34" y="54" font-family="IBM Plex Mono, monospace" font-size="9" fill="#66333B">KEPT SINCE:</text>
+              <line x1="34" y1="76" x2="186" y2="76" stroke="#171717" stroke-width="1.8"/>
+              <text x="34" y="112" font-family="Libre Baskerville, serif" font-size="11" fill="#171717">ordinary object.</text>
+            </svg>
+          `;
+        case "svgSaltSalty":
+          return `
+            <svg viewBox="0 0 220 260" width="180" height="215" role="img" aria-label="150 g pour-box illustration for salty.">
+              <polygon points="74,44 146,44 162,64 58,64" fill="#F1BAC9" stroke="#171717" stroke-width="2.5"/>
+              <rect x="58" y="64" width="104" height="164" fill="#A62732" stroke="#171717" stroke-width="2.5"/>
+              <rect x="70" y="88" width="80" height="84" fill="#F5EBDD" stroke="#171717" stroke-width="2"/>
+              <text x="110" y="128" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="900" font-size="24" fill="#171717">salty.</text>
+              <text x="110" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#171717">150 G · TABLE SALT</text>
+            </svg>
+          `;
+        case "svgGrievanceSalty":
+        case "svgNotesSalty":
+          return `
+            <svg viewBox="0 0 220 180" width="190" height="155" role="img" aria-label="Grievance log illustration">
+              <rect x="20" y="22" width="180" height="136" fill="#F5EBDD" stroke="#171717" stroke-width="2"/>
+              <text x="32" y="48" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#A62732">GRIEVANCE LOG · 150G</text>
+              <text x="32" y="74" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#171717">DATE / OFFENCE</text>
+              <text x="32" y="102" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#171717">STILL THINKING ABOUT IT?</text>
+              <text x="32" y="124" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#171717">[ ] YES   [X] OBVIOUSLY</text>
+            </svg>
+          `;
+        case "svgSaltNacl":
+          return `
+            <svg viewBox="0 0 220 260" width="180" height="215" role="img" aria-label="150 g glass jar illustration for NaCl.">
+              <rect x="70" y="34" width="80" height="24" rx="2" fill="#A6B6D8" stroke="#171717" stroke-width="2.5"/>
+              <rect x="56" y="58" width="108" height="172" rx="10" fill="#F0F1EB" stroke="#171717" stroke-width="2.5"/>
+              <rect x="66" y="86" width="88" height="96" fill="#2443A7" stroke="#171717" stroke-width="2"/>
+              <text x="110" y="126" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="700" font-size="22" fill="#F0F1EB">NaCl.</text>
+              <text x="110" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#F0F1EB">150 G · STILL SALT</text>
+            </svg>
+          `;
+        case "svgReportNacl":
+        case "svgDiagramNacl":
+          return `
+            <svg viewBox="0 0 220 180" width="190" height="155" role="img" aria-label="Substance report schematic illustration">
+              <rect x="20" y="22" width="180" height="136" fill="#F0F1EB" stroke="#171717" stroke-width="2"/>
+              <polyline points="36,118 76,88 118,102 184,56" fill="none" stroke="#2443A7" stroke-width="2.5"/>
+              <text x="36" y="46" font-family="IBM Plex Mono, monospace" font-size="8" fill="#2443A7">SUBSTANCE REPORT · FIG 01</text>
+            </svg>
+          `;
+        case "svgSaltGuest":
+          return `
+            <svg viewBox="0 0 220 260" width="180" height="215" role="img" aria-label="150 g jar illustration for guest.">
+              <rect x="54" y="38" width="112" height="26" rx="3" fill="#B9B7AF" stroke="#171717" stroke-width="2.5"/>
+              <rect x="48" y="64" width="124" height="164" rx="14" fill="#E7DECA" stroke="#171717" stroke-width="2.5"/>
+              <rect x="60" y="92" width="100" height="88" fill="#702B38" stroke="#171717" stroke-width="2"/>
+              <text x="110" y="134" text-anchor="middle" font-family="Bodoni Moda, serif" font-weight="700" font-size="24" fill="#E7DECA">guest.</text>
+              <text x="110" y="158" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#E7DECA">150 G · TABLE SALT</text>
+            </svg>
+          `;
+        case "svgInviteGuest":
+        case "svgTableGuest":
+          return `
+            <svg viewBox="0 0 220 180" width="190" height="155" role="img" aria-label="Private dinner card illustration">
+              <rect x="20" y="22" width="180" height="136" fill="#E7DECA" stroke="#171717" stroke-width="2"/>
+              <text x="110" y="72" text-anchor="middle" font-family="Bodoni Moda, serif" font-style="italic" font-size="16" fill="#702B38">A Private Dinner</text>
+              <text x="110" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#171717">for people who host</text>
+            </svg>
+          `;
+        case "svgWater0341":
+          return `
+            <svg viewBox="0 0 220 260" width="180" height="215" role="img" aria-label="330 ml aluminum can illustration for 03:41">
+              <ellipse cx="110" cy="40" rx="46" ry="10" fill="#A3A39D" stroke="#C8F73D" stroke-width="2"/>
+              <rect x="64" y="40" width="92" height="180" rx="6" fill="#151515" stroke="#C8F73D" stroke-width="2.5"/>
+              <ellipse cx="110" cy="220" rx="46" ry="10" fill="#151515" stroke="#C8F73D" stroke-width="2.5"/>
+              <text x="110" y="114" text-anchor="middle" font-family="Space Mono, monospace" font-weight="700" font-size="24" fill="#C8F73D">03:41</text>
+              <text x="110" y="142" text-anchor="middle" font-family="Space Mono, monospace" font-size="8" fill="#F4F5EE">STILL WATER · 330 ML</text>
+            </svg>
+          `;
+        case "svgStamp0341":
+        case "svgNight0341":
+          return `
+            <svg viewBox="0 0 220 180" width="190" height="155" role="img" aria-label="Late-night timestamp illustration">
+              <rect x="20" y="22" width="180" height="136" fill="#151515" stroke="#C8F73D" stroke-width="2"/>
+              <text x="34" y="62" font-family="Space Mono, monospace" font-size="11" fill="#A3A39D">02:17</text>
+              <text x="34" y="94" font-family="Space Mono, monospace" font-size="18" font-weight="700" fill="#C8F73D">03:41</text>
+              <text x="34" y="124" font-family="Space Mono, monospace" font-size="11" fill="#F4F5EE">05:08 · STILL OUT</text>
+            </svg>
+          `;
+        case "svgWaterNothing":
+          return `
+            <svg viewBox="0 0 220 260" width="180" height="215" role="img" aria-label="500 ml clear glass bottle illustration for nothing.">
+              <rect x="94" y="22" width="32" height="22" rx="2" fill="#34342F" stroke="#171717" stroke-width="2"/>
+              <path d="M94 44 L80 76 L80 226 Q80 236 90 236 L130 236 Q140 236 140 226 L140 76 L126 44 Z" fill="#F7F6F2" stroke="#171717" stroke-width="2.5"/>
+              <text x="110" y="152" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="17" fill="#34342F">nothing.</text>
+              <text x="110" y="170" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7" fill="#57554F">500 ML · STILL</text>
+            </svg>
+          `;
+        case "svgLabelNothing":
+        case "svgSpaceNothing":
+          return `
+            <svg viewBox="0 0 220 180" width="190" height="155" role="img" aria-label="Minimalist composition for nothing.">
+              <rect x="20" y="22" width="180" height="136" fill="#E7E4DA" stroke="#171717" stroke-width="2"/>
+              <text x="34" y="84" font-family="Cormorant Garamond, serif" font-size="17" fill="#171717">nothing.</text>
+              <text x="34" y="112" font-family="IBM Plex Mono, monospace" font-size="8" fill="#57554F">500 ML GLASS · STILL</text>
+            </svg>
+          `;
+        case "svgWaterTap":
+          return `
+            <svg viewBox="0 0 220 260" width="180" height="215" role="img" aria-label="500 ml PET bottle illustration for tap.">
+              <rect x="94" y="22" width="32" height="20" rx="2" fill="#245FAD" stroke="#171717" stroke-width="2"/>
+              <path d="M94 42 L78 72 L78 226 Q78 236 88 236 L132 236 Q142 236 142 226 L142 72 L126 42 Z" fill="#F1EBDD" stroke="#171717" stroke-width="2.5"/>
+              <rect x="80" y="104" width="60" height="76" fill="#245FAD" stroke="#171717" stroke-width="2"/>
+              <text x="110" y="142" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="20" fill="#F1EBDD">tap.</text>
+              <text x="110" y="160" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7" fill="#F1EBDD">500 ML · PET</text>
+            </svg>
+          `;
+        case "svgNoticeTap":
+        case "svgWavesTap":
+          return `
+            <svg viewBox="0 0 220 180" width="190" height="155" role="img" aria-label="Public information label illustration for tap.">
+              <rect x="20" y="22" width="180" height="136" fill="#F1EBDD" stroke="#171717" stroke-width="2"/>
+              <text x="32" y="54" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#245FAD">PUBLIC INFORMATION</text>
+              <text x="32" y="84" font-family="Inter, sans-serif" font-weight="700" font-size="11" fill="#171717">A basic necessity.</text>
+              <text x="32" y="102" font-family="Inter, sans-serif" font-weight="700" font-size="11" fill="#171717">With a logo.</text>
+              <path d="M32 130 Q52 122 72 130 T112 130 T152 130 T188 130" fill="none" stroke="#245FAD" stroke-width="2"/>
+            </svg>
+          `;
+        default:
+          return "";
+      }
+    }
+
+    function mountSlot(container, photoSrc, svgKey, altText) {
+      if (!container) return;
+      const fallback = () => {
+        container.classList.remove("has-photo");
+        container.innerHTML = renderSvg(svgKey);
+      };
+      if (!photoSrc) { fallback(); return; }
+      const img = document.createElement("img");
+      img.alt = altText;
+      img.addEventListener("error", () => {
+        if (img.parentNode === container) fallback();
+      }, {once:true});
+      container.classList.add("has-photo");
+      container.replaceChildren(img);
+      img.src = photoSrc;
+    }
+
+    /* =====================================================================
+       STATE:
+       - draftBid: current slider value (€0 allowed)
+       - originalBid: locked answer recorded when revealing price
+       - revealed: whether fictional price has been revealed for this brand
+       - satireOpen: whether "show me the bullshit" is expanded
+       ===================================================================== */
+    const state = {
+      categoryId: "lighter",
+      brandId: "borrowed",
+      compareScope: "category", // "category" | "all"
+      draftBid: {
+        borrowed: 0,
+        spare: 0,
+        keep: 0,
+        salty: 0,
+        nacl: 0,
+        guest: 0,
+        "0341": 0,
+        nothing: 0,
+        tap: 0
+      },
+      originalBid: {},
+      revealed: {},
+      satireOpen: {}
+    };
+
+    function getCategory() {
+      return CATEGORIES.find((c) => c.id === state.categoryId) || CATEGORIES[0];
+    }
+
+    function getBrand() {
+      const cat = getCategory();
+      return cat.brands.find((b) => b.id === state.brandId) || cat.brands[0];
+    }
+
+    function fmtEur(amount) {
+      return `€${Number(amount).toFixed(2)}`;
+    }
+
+    function fmtPer100Ml(priceEur, volumeMl) {
+      if (!volumeMl) return null;
+      return `€${((priceEur / volumeMl) * 100).toFixed(2)} / 100 ml`;
+    }
+
+    /* =====================================================================
+       RENDER FUNCTIONS
+       ===================================================================== */
+    function renderCategoryChoices() {
+      const wrap = document.getElementById("category-choices");
+      wrap.innerHTML = CATEGORIES.map((cat) => {
+        const active = cat.id === state.categoryId;
+        return `
+          <button
+            type="button"
+            aria-pressed="${active}"
+            data-cat="${cat.id}"
+            class="category-choice"
+          >
+            ${cat.label}
+          </button>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll(".category-choice").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextCatId = btn.getAttribute("data-cat");
+          state.categoryId = nextCatId;
+          const nextCat = getCategory();
+          state.brandId = nextCat.brands[0].id;
+          renderAll();
+        });
+      });
+    }
+
+    function renderBrandPills() {
+      const cat = getCategory();
+      const wrap = document.getElementById("brand-pills");
+      const allBrands = CATEGORIES.flatMap((c) => c.brands);
+      const currentBrand = getBrand();
+      const globalNum = allBrands.findIndex((b) => b.id === currentBrand.id) + 1;
+
+      // Brand navigation intentionally shows only code and wordmark —
+      // never cultural desire, positioning, or contradiction before reveal.
+      wrap.innerHTML = cat.brands.map((b) => {
+        const selected = b.id === state.brandId;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${selected}"
+            data-brand="${b.id}"
+            class="brand-pill"
+          >
+            <span class="mono-label" style="opacity: 0.72;">${b.code}</span>
+            <span class="brand-pill-name">${b.wordmark}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("brand-counter").textContent =
+        `${cat.label} · ${String(globalNum).padStart(2, "0")} / 09`;
+
+      wrap.querySelectorAll(".brand-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.brandId = btn.getAttribute("data-brand");
+          renderAll();
+        });
+      });
+    }
+
+    function renderBrandWorld() {
+      const cat = getCategory();
+      const brand = getBrand();
+      const slot = MEDIA_SLOTS[brand.id] || {};
+      const root = document.documentElement;
+
+      root.style.setProperty("--brand-bg", brand.palette.bg);
+      root.style.setProperty("--brand-surface", brand.palette.surface);
+      root.style.setProperty("--brand-fg", brand.palette.fg);
+      root.style.setProperty("--brand-accent", brand.palette.accent);
+      root.style.setProperty("--brand-bar-bg", brand.palette.barBg);
+      root.style.setProperty("--brand-bar-fg", brand.palette.barFg);
+      root.style.setProperty("--brand-display", brand.palette.display);
+      root.style.setProperty("--brand-body", brand.palette.body);
+
+      document.getElementById("stage-code-wordmark").textContent = `${brand.code} — ${brand.wordmark}`;
+      document.getElementById("stage-category-label").textContent = cat.label;
+
+      document.getElementById("stage-manifesto").textContent = brand.manifesto;
+      document.getElementById("stage-slogan").textContent = brand.heroSlogan;
+      document.getElementById("stage-supporting").textContent = brand.supporting;
+
+      // Primary & secondary visual slots
+      mountSlot(
+        document.getElementById("primary-visual-slot"),
+        slot.productPhoto,
+        slot.productSvg,
+        `${brand.wordmark} product visual`
+      );
+      document.getElementById("primary-visual-caption").textContent = slot.productCaption || "";
+      document.getElementById("primary-visual-ref").textContent = slot.productRef || "";
+
+      mountSlot(
+        document.getElementById("packaging-visual-slot"),
+        slot.packagingPhoto,
+        slot.packagingSvg,
+        `${brand.wordmark} packaging visual`
+      );
+      document.getElementById("packaging-visual-caption").textContent = slot.packagingCaption || "";
+
+      mountSlot(
+        document.getElementById("campaign-visual-slot"),
+        slot.campaignPhoto,
+        slot.campaignSvg,
+        `${brand.wordmark} campaign visual`
+      );
+      document.getElementById("campaign-visual-caption").textContent = slot.campaignCaption || "";
+
+      renderValuation(brand);
+      renderSatire(brand);
+    }
+
+    function renderValuation(brand) {
+      const currentDraft = state.draftBid[brand.id] ?? 0;
+      const slider = document.getElementById("wtp-slider");
+      slider.value = String(currentDraft);
+      document.getElementById("wtp-live-readout").textContent = fmtEur(currentDraft);
+
+      const hasRevealed = Object.prototype.hasOwnProperty.call(state.originalBid, brand.id);
+      const panel = document.getElementById("reveal-panel");
+      const btn = document.getElementById("submit-reveal-btn");
+      slider.disabled = hasRevealed;
+      btn.disabled = hasRevealed;
+
+      if (!hasRevealed) {
+        panel.classList.add("hidden");
+        btn.textContent = "lock answer & reveal fictional price";
+        return;
+      }
+
+      // Preserve the originally submitted bid; the slider remains locked until restart
+      const lockedBid = state.originalBid[brand.id];
+      const diff = lockedBid - brand.fictionalPriceEur;
+
+      panel.classList.remove("hidden");
+      btn.textContent = "fictional price revealed";
+
+      document.getElementById("submitted-bid-value").textContent = fmtEur(lockedBid);
+      document.getElementById("fictional-price-value").textContent = fmtEur(brand.fictionalPriceEur);
+
+      if (Math.abs(diff) < 0.005) {
+        document.getElementById("price-difference-value").textContent = "€0.00";
+        document.getElementById("dry-commentary").textContent = brand.commentary.exact;
+      } else if (diff < 0) {
+        document.getElementById("price-difference-value").textContent = `-${fmtEur(Math.abs(diff))}`;
+        document.getElementById("dry-commentary").textContent = brand.commentary.under;
+      } else {
+        document.getElementById("price-difference-value").textContent = `+${fmtEur(diff)}`;
+        document.getElementById("dry-commentary").textContent = brand.commentary.over;
+      }
+
+      const unitLine = document.getElementById("unit-price-line");
+      const per100 = fmtPer100Ml(brand.fictionalPriceEur, brand.volumeMl);
+      if (per100) {
+        unitLine.textContent = `${brand.volumeMl} ml container · ${per100} (fictional reference)`;
+      } else {
+        unitLine.textContent = `packaging: ${brand.packaging} · distribution: ${brand.distribution}`;
+      }
+    }
+
+    function renderSatire(brand) {
+      const isOpen = Boolean(state.satireOpen[brand.id]);
+      const btn = document.getElementById("bullshit-btn");
+      const panel = document.getElementById("bullshit-panel");
+
+      btn.setAttribute("aria-expanded", String(isOpen));
+      btn.textContent = isOpen ? "hide the bullshit" : "show me the bullshit";
+
+      if (!isOpen) {
+        panel.classList.add("hidden");
+        return;
+      }
+
+      panel.classList.remove("hidden");
+      document.getElementById("bs-desire").textContent = brand.bullshit.desire;
+      document.getElementById("bs-strategy").textContent = brand.bullshit.strategy;
+      document.getElementById("bs-contradiction").textContent = brand.bullshit.contradiction;
+    }
+
+    function renderComparison() {
+      const cat = getCategory();
+      const heading = document.getElementById("comparison-heading");
+      const list = document.getElementById("comparison-list");
+      const catBtn = document.getElementById("scope-category-btn");
+      const allBtn = document.getElementById("scope-all-btn");
+
+      const entries =
+        state.compareScope === "category"
+          ? cat.brands.map((b) => ({ brand: b, category: cat }))
+          : CATEGORIES.flatMap((c) => c.brands.map((b) => ({ brand: b, category: c })));
+
+      heading.textContent =
+        state.compareScope === "category"
+          ? `${cat.label} side by side`
+          : "all nine identities side by side";
+
+      list.className =
+        state.compareScope === "category"
+          ? "comparison-list three-col"
+          : "comparison-list nine-col";
+
+      catBtn.style.opacity = state.compareScope === "category" ? "1" : "0.55";
+      allBtn.style.opacity = state.compareScope === "all" ? "1" : "0.55";
+
+      list.innerHTML = entries
+        .map(({ brand, category }) => {
+          const isRevealed = Object.prototype.hasOwnProperty.call(state.originalBid, brand.id);
+          const lockedBid = isRevealed ? fmtEur(state.originalBid[brand.id]) : "unanswered";
+          // Hide all unrevealed prices in the comparison section
+          const priceText = isRevealed ? fmtEur(brand.fictionalPriceEur) : "hidden until revealed";
+          const per100Text =
+            isRevealed && brand.volumeMl
+              ? fmtPer100Ml(brand.fictionalPriceEur, brand.volumeMl)
+              : brand.volumeMl
+              ? `${brand.volumeMl} ml · hidden`
+              : "fictional tag";
+
+          return `
+            <article class="compare-entry">
+              <div>
+                <div class="mono-label" style="color: var(--ink-soft);">
+                  ${brand.code} · ${category.label}
+                </div>
+                <h3 class="compare-title">${brand.wordmark}</h3>
+                <p class="compare-slogan">"${brand.heroSlogan}"</p>
+
+                <ul class="compare-rows tabular">
+                  <li>
+                    <span>your bid</span>
+                    <span class="mono-label">${lockedBid}</span>
+                  </li>
+                  <li>
+                    <span>fictional price</span>
+                    <span class="mono-label">${priceText}</span>
+                  </li>
+                  ${
+                    brand.volumeMl
+                      ? `<li><span>unit rate</span><span class="mono-label">${per100Text}</span></li>`
+                      : `<li><span>packaging</span><span class="mono-label">${brand.packaging}</span></li>`
+                  }
+                </ul>
+              </div>
+
+              <div>
+                <button
+                  type="button"
+                  data-open-cat="${category.id}"
+                  data-open-brand="${brand.id}"
+                  class="mono-label text-action open-from-compare"
+                >
+                  open identity →
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      list.querySelectorAll(".open-from-compare").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.categoryId = btn.getAttribute("data-open-cat");
+          state.brandId = btn.getAttribute("data-open-brand");
+          renderAll();
+          document.getElementById("brand-world").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    }
+
+    function renderAll() {
+      renderCategoryChoices();
+      renderBrandPills();
+      renderBrandWorld();
+      renderComparison();
+    }
+
+    /* =====================================================================
+       EVENTS & SIMPLE RESTART
+       ===================================================================== */
+    function bindEvents() {
+      const slider = document.getElementById("wtp-slider");
+      slider.addEventListener("input", () => {
+        const brand = getBrand();
+        const val = Math.max(0, Math.min(25, parseFloat(slider.value) || 0));
+        state.draftBid[brand.id] = val;
+        document.getElementById("wtp-live-readout").textContent = fmtEur(val);
+      });
+
+      document.getElementById("submit-reveal-btn").addEventListener("click", () => {
+        const brand = getBrand();
+        if (!Object.prototype.hasOwnProperty.call(state.originalBid, brand.id)) {
+          state.originalBid[brand.id] = state.draftBid[brand.id] ?? 0;
+        }
+        renderValuation(brand);
+        renderComparison();
+      });
+
+      document.getElementById("bullshit-btn").addEventListener("click", () => {
+        const brand = getBrand();
+        state.satireOpen[brand.id] = !state.satireOpen[brand.id];
+        renderSatire(brand);
+      });
+
+      document.getElementById("scope-category-btn").addEventListener("click", () => {
+        state.compareScope = "category";
+        renderComparison();
+      });
+
+      document.getElementById("scope-all-btn").addEventListener("click", () => {
+        state.compareScope = "all";
+        renderComparison();
+      });
+
+      document.getElementById("restart-btn").addEventListener("click", () => {
+        state.categoryId = "lighter";
+        state.brandId = "borrowed";
+        state.compareScope = "category";
+        state.originalBid = {};
+        state.satireOpen = {};
+        Object.keys(state.draftBid).forEach((k) => {
+          state.draftBid[k] = 0;
+        });
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      bindEvents();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
