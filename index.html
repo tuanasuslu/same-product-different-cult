@@ -382,6 +382,10 @@
       object-fit: contain;
     }
 
+    .secondary-visuals-row[hidden] {
+      display: none !important;
+    }
+
     .secondary-visuals-row {
       display: grid;
       grid-template-columns: 1fr;
@@ -762,7 +766,7 @@
 
           <!-- Dedicated slots for borrowed. product photography, packaging & campaign images,
                and comparable secondary visuals across identities -->
-          <div id="secondary-visuals-row" class="secondary-visuals-row">
+          <div id="secondary-visuals-row" class="secondary-visuals-row" hidden>
             <figure class="visual-figure">
               <div id="packaging-visual-slot" class="visual-canvas"></div>
               <figcaption class="visual-caption mono-label">
@@ -1708,21 +1712,32 @@
       document.getElementById("primary-visual-caption").textContent = (slot.productCaption || "") + (slot.productPhoto ? (brand.id === "spare" || brand.id === "keep" ? " · AI-assisted early concept" : " · AI-assisted concept visual") : " · concept sketch");
       document.getElementById("primary-visual-ref").textContent = slot.productRef || "";
 
-      mountSlot(
-        document.getElementById("packaging-visual-slot"),
-        slot.packagingPhoto,
-        slot.packagingSvg,
-        `${brand.wordmark} packaging visual`
-      );
-      document.getElementById("packaging-visual-caption").textContent = (slot.packagingCaption || "") + (slot.packagingPhoto ? " · AI-assisted visual" : " · concept sketch");
+      // Show completed photography only; keep draft slots in the source for later.
+      const secondaryRow = document.getElementById("secondary-visuals-row");
+      const showSecondary = brand.id === "borrowed" && Boolean(slot.packagingPhoto && slot.campaignPhoto);
+      secondaryRow.hidden = !showSecondary;
+      if (showSecondary) {
+        mountSlot(
+          document.getElementById("packaging-visual-slot"),
+          slot.packagingPhoto,
+          slot.packagingSvg,
+          `${brand.wordmark} packaging visual`
+        );
+        document.getElementById("packaging-visual-caption").textContent = (slot.packagingCaption || "") + (slot.packagingPhoto ? " · AI-assisted visual" : " · concept sketch");
 
-      mountSlot(
-        document.getElementById("campaign-visual-slot"),
-        slot.campaignPhoto,
-        slot.campaignSvg,
-        `${brand.wordmark} campaign visual`
-      );
-      document.getElementById("campaign-visual-caption").textContent = (slot.campaignCaption || "") + (slot.campaignPhoto ? " · AI-assisted visual" : " · concept sketch");
+        mountSlot(
+          document.getElementById("campaign-visual-slot"),
+          slot.campaignPhoto,
+          slot.campaignSvg,
+          `${brand.wordmark} campaign visual`
+        );
+        document.getElementById("campaign-visual-caption").textContent = (slot.campaignCaption || "") + (slot.campaignPhoto ? " · AI-assisted visual" : " · concept sketch");
+      } else {
+        document.getElementById("packaging-visual-slot").replaceChildren();
+        document.getElementById("campaign-visual-slot").replaceChildren();
+        document.getElementById("packaging-visual-caption").textContent = "";
+        document.getElementById("campaign-visual-caption").textContent = "";
+      }
 
       const lifestyleFigure = document.getElementById("lifestyle-figure");
       const lifestyleSlot = document.getElementById("lifestyle-visual-slot");
