@@ -353,19 +353,12 @@
 
     .visual-canvas img {
       width: 100%;
-      height: 100%;
-      max-height: 420px;
-      object-fit: cover;
+      height: auto;
+      max-height: 520px;
+      object-fit: contain;
       display: block;
     }
 
-    .visual-canvas.has-photo { padding: 0; min-height: 0; background: transparent; }
-    .visual-canvas.has-photo img { width: 100%; height: auto; max-height: none; object-fit: contain; }
-    .visual-canvas svg { max-width: 100%; height: auto; }
-    .brand-world button:focus-visible, .brand-world input:focus-visible { outline-color: var(--brand-fg); }
-    .satire-contradiction { background: var(--brand-bar-bg); color: var(--brand-bar-fg); }
-    .editorial-btn:disabled { opacity: 0.75; cursor: default; }
-    .intro-copy { max-width: 42rem; margin: -0.5rem 0 2rem; font-size: 1.1rem; }
     .visual-caption {
       margin-top: 0.65rem;
       display: flex;
@@ -559,7 +552,7 @@
 
     .satire-contradiction {
       padding: 1.35rem 1.5rem;
-      background-color: var(--brand-bar-bg);
+      background-color: var(--brand-bg);
       color: var(--brand-bar-fg);
     }
 
@@ -700,7 +693,6 @@
     </div>
 
     <h1 class="hero-title">same product. different cult.</h1>
-    <p class="intro-copy">three everyday products. nine fictional brands. what changes when the story changes?</p>
 
     <div class="category-bar">
       <span class="mono-label" style="color: var(--ink-soft);">choose a product category</span>
@@ -886,7 +878,7 @@
           <strong>same product. different cult.</strong> by <strong>existential crush</strong>.
         </p>
         <p class="mono-label" style="color: var(--ink-soft);">
-          all nine brands, slogans, packaging notes, and retail prices are fictional concepts from an independent branding study. prices are conceptual tags, not empirical market data, and do not assume equal manufacturing or packaging costs. borrowed. uses AI-assisted mockups; other identities use provisional vector illustrations.
+          all nine brands, slogans, packaging notes, and retail prices are fictional concepts from an independent branding study. product and campaign visuals are AI-assisted; schematic views are concept sketches. prices are conceptual tags, not empirical market data, and do not assume equal manufacturing or packaging costs.
         </p>
       </div>
       <div>
@@ -899,7 +891,7 @@
   <script>
     /* =====================================================================
        MEDIA ASSET SLOTS (GITHUB PAGES COMPATIBLE RELATIVE PATHS + SVG FALLBACK)
-       Dedicated slots for brand photography, packaging & campaign,
+       Dedicated slots prepared for borrowed. photography, packaging & campaign,
        plus fallback SVG illustrations for temporary MVP rendering.
        ===================================================================== */
     const MEDIA_SLOTS = {
@@ -910,22 +902,22 @@
         productSvg: "svgLighterBorrowed",
         packagingSvg: "svgSleeveBorrowed",
         campaignSvg: "svgFlashBorrowed",
-        productCaption: "two variants · one borrowed object",
+        productCaption: "borrowed. product slot",
         productRef: "clipper classic solid reference",
-        packagingCaption: "temporary ownership record",
-        campaignCaption: "the exchange"
+        packagingCaption: "borrowed. packaging slot (current owner: ______)",
+        campaignCaption: "borrowed. campaign slot (direct flash)"
       },
       spare: {
         productPhoto: "./assets/spare/product.jpg",
-        packagingPhoto: "./assets/spare/packaging.jpg",
-        campaignPhoto: "./assets/spare/campaign.jpg",
+        packagingPhoto: null,
+        campaignPhoto: null,
         productSvg: "svgLighterSpare",
         packagingSvg: "svgBlisterSpare",
         campaignSvg: "svgSpecSpare",
-        productCaption: "product documentation · transparent cylinder",
+        productCaption: "transparent cylinder",
         productRef: "clipper classic crystal reference",
-        packagingCaption: "nothing special · unpackaged checkout display",
-        campaignCaption: "just a mechanism · close-up"
+        packagingCaption: "technical blister card",
+        campaignCaption: "utility spec sheet"
       },
       keep: {
         productPhoto: "./assets/keep/product.jpg",
@@ -934,49 +926,49 @@
         productSvg: "svgLighterKeep",
         packagingSvg: "svgArchiveKeep",
         campaignSvg: "svgWearKeep",
-        productCaption: "brushed silver · engraved signature (working concept)",
+        productCaption: "worn metal body",
         productRef: "clipper metal silver reference",
-        packagingCaption: "archival paper envelope · personal record (concept in development)",
-        campaignCaption: "personal keepsake framing · concept in development"
+        packagingCaption: "archive card (kept since: _____)",
+        campaignCaption: "personal keepsake framing"
       },
       salty: {
-        productPhoto: null,
+        productPhoto: "./assets/salty/product.jpg",
         packagingPhoto: null,
         campaignPhoto: null,
         productSvg: "svgSaltSalty",
         packagingSvg: "svgGrievanceSalty",
         campaignSvg: "svgNotesSalty",
         productCaption: "150 g pour-box",
-        productRef: "fine-grain table salt",
+        productRef: "table salt",
         packagingCaption: "grievance log back",
         campaignCaption: "unresolved matters"
       },
       nacl: {
-        productPhoto: null,
+        productPhoto: "./assets/nacl/product.jpg",
         packagingPhoto: null,
         campaignPhoto: null,
         productSvg: "svgSaltNacl",
         packagingSvg: "svgReportNacl",
         campaignSvg: "svgDiagramNacl",
         productCaption: "150 g glass jar",
-        productRef: "fine-grain table salt",
+        productRef: "table salt",
         packagingCaption: "technical label",
         campaignCaption: "department of unnecessary precision"
       },
       guest: {
-        productPhoto: null,
+        productPhoto: "./assets/guest/product.jpg",
         packagingPhoto: null,
         campaignPhoto: null,
         productSvg: "svgSaltGuest",
         packagingSvg: "svgInviteGuest",
         campaignSvg: "svgTableGuest",
         productCaption: "150 g wide-mouth jar",
-        productRef: "fine-grain table salt",
+        productRef: "table salt",
         packagingCaption: "invitation wrap & lid",
         campaignCaption: "a private dinner"
       },
       "0341": {
-        productPhoto: null,
+        productPhoto: "./assets/0341/product.jpg",
         packagingPhoto: null,
         campaignPhoto: null,
         productSvg: "svgWater0341",
@@ -988,7 +980,7 @@
         campaignCaption: "technically morning"
       },
       nothing: {
-        productPhoto: null,
+        productPhoto: "./assets/nothing/product.jpg",
         packagingPhoto: null,
         campaignPhoto: null,
         productSvg: "svgWaterNothing",
@@ -1000,7 +992,7 @@
         campaignCaption: "an exercise in absence"
       },
       tap: {
-        productPhoto: null,
+        productPhoto: "./assets/tap/product.jpg",
         packagingPhoto: null,
         campaignPhoto: null,
         productSvg: "svgWaterTap",
@@ -1031,7 +1023,7 @@
             manifesto: "Some things are better when they don't belong to you.",
             fictionalPriceEur: 5.0,
             volumeMl: null,
-            packaging: "blister card · temporary ownership record",
+            packaging: "cardboard sleeve · current owner: ______",
             distribution: "independent culture shops",
             palette: {
               bg: "#C32930",
@@ -1063,7 +1055,7 @@
             manifesto: "Fire, on demand. No mythology attached.",
             fictionalPriceEur: 1.5,
             volumeMl: null,
-            packaging: "unpackaged · shared checkout display tray",
+            packaging: "technical label card / blister",
             distribution: "kiosks / utility retail",
             palette: {
               bg: "#D9E3E1",
@@ -1095,7 +1087,7 @@
             manifesto: "The object is ordinary. Your reasons are not.",
             fictionalPriceEur: 12.0,
             volumeMl: null,
-            packaging: "paper archival envelope & personal object record (kept since: _____)",
+            packaging: "box & personal archive card (kept since: _____)",
             distribution: "gift / design stores",
             palette: {
               bg: "#66333B",
@@ -1123,7 +1115,7 @@
       {
         id: "salt",
         label: "salt",
-        commonNote: "150 g fine-grain table salt reference · 3 fictional identities",
+        commonNote: "150 g table salt reference · 3 fictional identities",
         brands: [
           {
             id: "salty",
@@ -1394,18 +1386,6 @@
             </svg>
           `;
         case "svgArchiveKeep":
-          return `
-            <svg viewBox="0 0 220 180" width="190" height="155" role="img" aria-label="Archival paper envelope and personal record concept">
-              <rect x="99" y="22" width="91" height="116" fill="#F1EBDD" stroke="#66333B" stroke-width="1"/>
-              <text x="109" y="42" font-family="IBM Plex Mono, monospace" font-size="6" fill="#66333B">PERSONAL RECORD</text>
-              <text x="109" y="58" font-family="IBM Plex Mono, monospace" font-size="6" fill="#66333B">KEPT SINCE</text>
-              <line x1="109" y1="66" x2="180" y2="66" stroke="#66333B" stroke-width=".7"/>
-              <rect x="25" y="54" width="112" height="105" fill="#E5D9C2" stroke="#A89A84" stroke-width="1"/>
-              <path d="M25 54 L81 91 L137 54" fill="none" stroke="#A89A84"/>
-              <rect x="44" y="101" width="73" height="35" fill="#F1EBDD" stroke="#A89A84" stroke-width=".5"/>
-              <text x="80" y="121" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7" fill="#66333B">OBJECT 003</text>
-            </svg>
-          `;
         case "svgWearKeep":
           return `
             <svg viewBox="0 0 220 180" width="190" height="155" role="img" aria-label="Personal archive card illustration">
@@ -1540,19 +1520,18 @@
 
     function mountSlot(container, photoSrc, svgKey, altText) {
       if (!container) return;
-      const fallback = () => {
-        container.classList.remove("has-photo");
-        container.innerHTML = renderSvg(svgKey);
-      };
-      if (!photoSrc) { fallback(); return; }
-      const img = document.createElement("img");
-      img.alt = altText;
-      img.addEventListener("error", () => {
-        if (img.parentNode === container) fallback();
-      }, {once:true});
-      container.classList.add("has-photo");
-      container.replaceChildren(img);
-      img.src = photoSrc;
+      const svgMarkup = renderSvg(svgKey);
+      if (photoSrc) {
+        container.innerHTML = `
+          <img
+            src="${photoSrc}"
+            alt="${altText}"
+            onerror="const p=this.parentElement; this.remove(); if(p) p.innerHTML=decodeURIComponent('${encodeURIComponent(svgMarkup).replace(/'/g,"%27")}');"
+          />
+        `;
+      } else {
+        container.innerHTML = svgMarkup;
+      }
     }
 
     /* =====================================================================
@@ -1695,7 +1674,7 @@
         slot.productSvg,
         `${brand.wordmark} product visual`
       );
-      document.getElementById("primary-visual-caption").textContent = slot.productCaption || "";
+      document.getElementById("primary-visual-caption").textContent = (slot.productCaption || "") + (slot.productPhoto ? (brand.id === "spare" || brand.id === "keep" ? " · AI-assisted early concept" : " · AI-assisted concept visual") : " · concept sketch");
       document.getElementById("primary-visual-ref").textContent = slot.productRef || "";
 
       mountSlot(
@@ -1704,7 +1683,7 @@
         slot.packagingSvg,
         `${brand.wordmark} packaging visual`
       );
-      document.getElementById("packaging-visual-caption").textContent = slot.packagingCaption || "";
+      document.getElementById("packaging-visual-caption").textContent = (slot.packagingCaption || "") + (slot.packagingPhoto ? " · AI-assisted visual" : " · concept sketch");
 
       mountSlot(
         document.getElementById("campaign-visual-slot"),
@@ -1712,7 +1691,7 @@
         slot.campaignSvg,
         `${brand.wordmark} campaign visual`
       );
-      document.getElementById("campaign-visual-caption").textContent = slot.campaignCaption || "";
+      document.getElementById("campaign-visual-caption").textContent = (slot.campaignCaption || "") + (slot.campaignPhoto ? " · AI-assisted visual" : " · concept sketch");
 
       renderValuation(brand);
       renderSatire(brand);
@@ -1727,8 +1706,6 @@
       const hasRevealed = Object.prototype.hasOwnProperty.call(state.originalBid, brand.id);
       const panel = document.getElementById("reveal-panel");
       const btn = document.getElementById("submit-reveal-btn");
-      slider.disabled = hasRevealed;
-      btn.disabled = hasRevealed;
 
       if (!hasRevealed) {
         panel.classList.add("hidden");
@@ -1736,7 +1713,7 @@
         return;
       }
 
-      // Preserve the originally submitted bid; the slider remains locked until restart
+      // Preserve the originally submitted bid even if the slider moves later
       const lockedBid = state.originalBid[brand.id];
       const diff = lockedBid - brand.fictionalPriceEur;
 

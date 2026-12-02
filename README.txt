@@ -1,0 +1,1 @@
+UPLOAD: index.html and assets/ to the existing GitHub Pages publishing directory. Preserve other repository files. Existing local HTML was the source; compare against current live version before replacing. The nine product images are AI-assisted; SPARE. and KEEP. are early concepts. Do not treat price differences as measured willingness to pay.
