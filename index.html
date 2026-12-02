@@ -899,7 +899,7 @@
   <script>
     /* =====================================================================
        MEDIA ASSET SLOTS (GITHUB PAGES COMPATIBLE RELATIVE PATHS + SVG FALLBACK)
-       Dedicated slots prepared for borrowed. photography, packaging & campaign,
+       Dedicated slots for brand photography, packaging & campaign,
        plus fallback SVG illustrations for temporary MVP rendering.
        ===================================================================== */
     const MEDIA_SLOTS = {
@@ -916,28 +916,28 @@
         campaignCaption: "the exchange"
       },
       spare: {
-        productPhoto: null,
-        packagingPhoto: null,
-        campaignPhoto: null,
+        productPhoto: "./assets/spare/product.jpg",
+        packagingPhoto: "./assets/spare/packaging.jpg",
+        campaignPhoto: "./assets/spare/campaign.jpg",
         productSvg: "svgLighterSpare",
         packagingSvg: "svgBlisterSpare",
         campaignSvg: "svgSpecSpare",
-        productCaption: "transparent cylinder",
+        productCaption: "product documentation · transparent cylinder",
         productRef: "clipper classic crystal reference",
-        packagingCaption: "technical blister card",
-        campaignCaption: "utility spec sheet"
+        packagingCaption: "nothing special · unpackaged checkout display",
+        campaignCaption: "just a mechanism · close-up"
       },
       keep: {
-        productPhoto: null,
+        productPhoto: "./assets/keep/product.jpg",
         packagingPhoto: null,
         campaignPhoto: null,
         productSvg: "svgLighterKeep",
         packagingSvg: "svgArchiveKeep",
         campaignSvg: "svgWearKeep",
-        productCaption: "worn metal body",
+        productCaption: "brushed silver · engraved signature (working concept)",
         productRef: "clipper metal silver reference",
-        packagingCaption: "archive card (kept since: _____)",
-        campaignCaption: "personal keepsake framing"
+        packagingCaption: "archival paper envelope · personal record (concept in development)",
+        campaignCaption: "personal keepsake framing · concept in development"
       },
       salty: {
         productPhoto: null,
@@ -1063,7 +1063,7 @@
             manifesto: "Fire, on demand. No mythology attached.",
             fictionalPriceEur: 1.5,
             volumeMl: null,
-            packaging: "technical label card / blister",
+            packaging: "unpackaged · shared checkout display tray",
             distribution: "kiosks / utility retail",
             palette: {
               bg: "#D9E3E1",
@@ -1095,7 +1095,7 @@
             manifesto: "The object is ordinary. Your reasons are not.",
             fictionalPriceEur: 12.0,
             volumeMl: null,
-            packaging: "box & personal archive card (kept since: _____)",
+            packaging: "paper archival envelope & personal object record (kept since: _____)",
             distribution: "gift / design stores",
             palette: {
               bg: "#66333B",
@@ -1394,6 +1394,18 @@
             </svg>
           `;
         case "svgArchiveKeep":
+          return `
+            <svg viewBox="0 0 220 180" width="190" height="155" role="img" aria-label="Archival paper envelope and personal record concept">
+              <rect x="99" y="22" width="91" height="116" fill="#F1EBDD" stroke="#66333B" stroke-width="1"/>
+              <text x="109" y="42" font-family="IBM Plex Mono, monospace" font-size="6" fill="#66333B">PERSONAL RECORD</text>
+              <text x="109" y="58" font-family="IBM Plex Mono, monospace" font-size="6" fill="#66333B">KEPT SINCE</text>
+              <line x1="109" y1="66" x2="180" y2="66" stroke="#66333B" stroke-width=".7"/>
+              <rect x="25" y="54" width="112" height="105" fill="#E5D9C2" stroke="#A89A84" stroke-width="1"/>
+              <path d="M25 54 L81 91 L137 54" fill="none" stroke="#A89A84"/>
+              <rect x="44" y="101" width="73" height="35" fill="#F1EBDD" stroke="#A89A84" stroke-width=".5"/>
+              <text x="80" y="121" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7" fill="#66333B">OBJECT 003</text>
+            </svg>
+          `;
         case "svgWearKeep":
           return `
             <svg viewBox="0 0 220 180" width="190" height="155" role="img" aria-label="Personal archive card illustration">
